@@ -1,0 +1,441 @@
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    -webkit-tap-highlight-color:transparent;
+
+}
+
+/* ARKA PLANLAR */
+
+#background1,
+#background2{
+
+    position:fixed;
+    inset:0;
+
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+
+    transition:2s ease;
+
+    transform:scale(1);
+
+}
+
+#background1{
+
+    background-image:url("photo1.jpg");
+    z-index:-3;
+    opacity:1;
+
+}
+
+#background2{
+
+    background-image:url("photo2.jpg");
+    z-index:-2;
+    opacity:0;
+
+}
+
+/* KARARTMA */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background:
+
+linear-gradient(
+
+rgba(0,0,0,.35),
+
+rgba(0,0,0,.55)
+
+);
+
+z-index:-1;
+
+}
+
+/* AÇILIŞ */
+
+#welcome{
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+width:90%;
+
+max-width:360px;
+
+padding:35px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.15);
+
+text-align:center;
+
+color:white;
+
+box-shadow:0 20px 60px rgba(0,0,0,.45);
+
+}
+
+/* BAŞLIK */
+
+h1{
+
+font-size:58px;
+
+font-family:'Great Vibes',cursive;
+
+margin-bottom:20px;
+
+text-shadow:0 0 30px pink;
+
+}
+
+/* YAZI */
+
+#typing{
+
+font-size:20px;
+
+line-height:36px;
+
+min-height:130px;
+
+}
+
+/* BUTONLAR */
+
+.buttons{
+
+margin-top:35px;
+
+position:relative;
+
+height:100px;
+
+}
+
+/* EVET */
+
+#yes{
+
+padding:18px 45px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff2f6e;
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+
+transition:.4s;
+
+box-shadow:0 0 25px #ff2f6e;
+
+}
+
+#yes:hover{
+
+transform:scale(1.08);
+
+}
+
+/* HAYIR */
+
+#no{
+
+position:absolute;
+
+padding:18px 45px;
+
+background:white;
+
+color:#ff2f6e;
+
+border:none;
+
+border-radius:40px;
+
+font-size:22px;
+
+cursor:pointer;
+
+left:55%;
+
+top:0;
+
+transition:.2s;
+
+}
+
+/* EVET SONRASI */
+
+#lovePage{
+
+position:absolute;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+opacity:0;
+
+pointer-events:none;
+
+padding:25px;
+
+color:white;
+
+transition:2s;
+
+}
+
+/* BAŞLIK */
+
+#lovePage h2{
+
+font-size:46px;
+
+font-family:'Great Vibes',cursive;
+
+margin-bottom:30px;
+
+text-shadow:0 0 25px #ff7fa8;
+
+}
+
+/* MESAJ */
+
+.loveText{
+
+max-width:600px;
+
+font-size:24px;
+
+line-height:45px;
+
+background:rgba(255,255,255,.08);
+
+padding:30px;
+
+border-radius:25px;
+
+backdrop-filter:blur(15px);
+
+}
+
+/* SAYAÇ */
+
+#counter{
+
+margin-top:45px;
+
+display:flex;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+#counter span{
+
+padding:20px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.15);
+
+font-size:20px;
+
+min-width:95px;
+
+}
+
+/* KALPLER */
+
+.heart{
+
+position:fixed;
+
+font-size:28px;
+
+animation:fall linear forwards;
+
+pointer-events:none;
+
+}
+
+/* GÜL YAPRAKLARI */
+
+.petal{
+
+position:fixed;
+
+width:24px;
+
+height:24px;
+
+background:radial-gradient(circle,#ff5a90,#d60050);
+
+border-radius:60%;
+
+opacity:.8;
+
+animation:petalFall linear forwards;
+
+}
+
+/* FOTOĞRAF ZOOM */
+
+.zoom{
+
+animation:zoom 25s linear infinite;
+
+}
+
+/* ANİMASYONLAR */
+
+@keyframes zoom{
+
+0%{
+
+transform:scale(1);
+
+}
+
+100%{
+
+transform:scale(1.15);
+
+}
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:translateY(-100px);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(120vh);
+
+opacity:0;
+
+}
+
+}
+
+@keyframes petalFall{
+
+0%{
+
+transform:translateY(-80px) rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(120vh) rotate(720deg);
+
+opacity:0;
+
+}
+
+}
+
+/* iPHONE 13 */
+
+@media(max-width:390px){
+
+h1{
+
+font-size:50px;
+
+}
+
+#typing{
+
+font-size:18px;
+
+line-height:30px;
+
+}
+
+#yes,#no{
+
+font-size:18px;
+
+padding:15px 34px;
+
+}
+
+#lovePage h2{
+
+font-size:38px;
+
+}
+
+.loveText{
+
+font-size:20px;
+
+line-height:35px;
+
+}
+
+}
